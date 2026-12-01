@@ -1484,6 +1484,63 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn variable_download_uses_axis_registry_for_standard_resource() {
+        let mut server = mockito::Server::new_async().await;
+        let _font_list = server
+            .mock("GET", mockito::Matcher::Regex(r"fontlist".to_string()))
+            .with_status(200)
+            .with_body(font_list_json())
+            .expect(1)
+            .create_async()
+            .await;
+        let _family = server
+            .mock(
+                "GET",
+                mockito::Matcher::Regex(r"v1/fonts/test-family".to_string()),
+            )
+            .with_status(200)
+            .with_body(variable_family_metadata_json())
+            .expect(1)
+            .create_async()
+            .await;
+        let _variable = server
+            .mock(
+                "GET",
+                mockito::Matcher::Regex(r"v1/variable/test-family".to_string()),
+            )
+            .with_status(200)
+            .with_body(include_str!("../tests/assets/variable_metadata.json"))
+            .expect(1)
+            .create_async()
+            .await;
+        let _axis_registry = server
+            .mock("GET", "/v1/axis-registry")
+            .with_status(200)
+            .with_body(r#"{"wght":{},"slnt":{}}"#)
+            .expect(1)
+            .create_async()
+            .await;
+
+        let tmp = tempfile::tempdir().unwrap();
+        let client = client_for(&server, &tmp);
+        let cached_font = client
+            .family_cache_dir("test-family")
+            .join("cyrillic-standard-italic.woff2");
+        std::fs::create_dir_all(cached_font.parent().unwrap()).unwrap();
+        std::fs::write(&cached_font, b"cached variable font").unwrap();
+
+        let query = QueryBuilder::new("Test Family")
+            .with_variable(true)
+            .with_subset("cyrillic")
+            .with_style("italic")
+            .with_axes(["wght", "slnt"])
+            .build();
+        let paths = client.download_font(&query).await.unwrap();
+
+        assert_eq!(paths, vec![cached_font]);
+    }
+
+    #[tokio::test]
     async fn variable_download_rejects_unavailable_axis() {
         let mut server = mockito::Server::new_async().await;
         let _font_list = server

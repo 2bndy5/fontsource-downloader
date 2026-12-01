@@ -857,6 +857,30 @@ mod tests {
             "standard"
         );
 
+        let query = QueryBuilder::new("Inter")
+            .with_variable(true)
+            .with_axis("standard")
+            .build();
+        assert_eq!(
+            query
+                .variable_resource_axis(&available_axes, Some(&axis_registry))
+                .unwrap(),
+            "standard"
+        );
+
+        let custom_only_axes = HashSet::from(["grad".to_string()]);
+        let err = query
+            .variable_resource_axis(&custom_only_axes, Some(&axis_registry))
+            .unwrap_err();
+        assert!(matches!(
+            err,
+            FontSourceError::FontVariantNotAvailable {
+                field: "axes",
+                requested_value,
+                ..
+            } if requested_value == "standard"
+        ));
+
         let unavailable_standard_axis = HashSet::from(["ital".to_string()]);
         let query = QueryBuilder::new("Inter")
             .with_variable(true)
