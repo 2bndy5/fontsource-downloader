@@ -313,9 +313,18 @@ impl FontSourceFamily {
                     .join(" ")
             }
         };
-        let stretch_css = var_meta
-            .axes
-            .get("wdth")
+        let resource_has_width_axis = match axis.as_str() {
+            "wdth" | "full" => true,
+            "standard" => axis_registry.is_some_and(|registry| {
+                registry
+                    .iter()
+                    .any(|registered| registered.eq_ignore_ascii_case("wdth"))
+            }),
+            _ => false,
+        };
+        let stretch_css = resource_has_width_axis
+            .then(|| var_meta.axes.get("wdth"))
+            .flatten()
             .map(|axis| {
                 if (axis.min - axis.max).abs() < f64::EPSILON {
                     format!("\n  font-stretch: {}%;", axis.min)
@@ -925,7 +934,7 @@ mod tests {
 
         assert!(css_basic.contains("font-family: 'Inter';"));
         assert!(css_basic.contains("font-weight: 100 900;"));
-        assert!(css_basic.contains("font-stretch: 75% 125%;"));
+        assert!(!css_basic.contains("font-stretch:"));
         assert!(css_basic.contains("font-style: normal;"));
         assert!(css_basic.contains(
             r#"url("https://cdn.jsdelivr.net/fontsource/fonts/inter:vf@latest/latin-wght-normal.woff2") format("woff2-variations")"#
@@ -951,8 +960,26 @@ mod tests {
         assert!(css_multiple_axes.contains(
             r#"url("https://cdn.jsdelivr.net/fontsource/fonts/inter:vf@latest/latin-standard-normal.woff2") format("woff2-variations")"#
         ));
+        assert!(css_multiple_axes.contains("font-stretch: 75% 125%;"));
         assert!(!css_multiple_axes.contains("latin-wght-normal.woff2"));
         assert!(!css_multiple_axes.contains("latin-slnt-normal.woff2"));
+
+        let standard_axes_without_width = axis_registry
+            .iter()
+            .filter(|registered| !registered.eq_ignore_ascii_case("wdth"))
+            .cloned()
+            .collect::<HashSet<_>>();
+        let css_standard_without_width = family
+            .to_variable_css(
+                &query_multiple_axes,
+                &var_meta,
+                Some(&standard_axes_without_width),
+                None,
+            )
+            .await
+            .unwrap();
+        assert!(css_standard_without_width.contains("latin-standard-normal.woff2"));
+        assert!(!css_standard_without_width.contains("font-stretch:"));
 
         let query_full_axes = QueryBuilder::new("Inter")
             .with_variable(true)
@@ -963,6 +990,17 @@ mod tests {
             .await
             .unwrap();
         assert!(css_full_axes.contains("latin-full-normal.woff2"));
+        assert!(css_full_axes.contains("font-stretch: 75% 125%;"));
+
+        let query_width_axis = QueryBuilder::new("Inter")
+            .with_variable(true)
+            .with_axis("wdth")
+            .build();
+        let css_width_axis = family
+            .to_variable_css(&query_width_axis, &var_meta, None, None)
+            .await
+            .unwrap();
+        assert!(css_width_axis.contains("font-stretch: 75% 125%;"));
 
         // 2. Opt-in suffix appends " Variable"
         let query_suffix = QueryBuilder::new("Inter")
@@ -1094,7 +1132,7 @@ mod tests {
             .unwrap();
 
         assert!(css.contains("font-weight: 600;"));
-        assert!(css.contains("font-stretch: 87.5%;"));
+        assert!(!css.contains("font-stretch:"));
         assert!(css.contains("font-style: oblique 10.5deg;"));
     }
 
