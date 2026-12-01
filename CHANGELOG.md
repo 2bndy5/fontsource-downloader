@@ -6,6 +6,31 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 <!-- markdownlint-disable MD024 -->
 
+## [0.4.0] - 2026-12-01
+
+### <!-- 1 --> 🚀 Added
+
+- Support variable fonts by @2bndy5 in [#42](https://github.com/2bndy5/fontsource-downloader/pull/42)
+
+### <!-- 6 --> 📦 Dependency updates
+
+- Bump virtualenv from 21.7.13 to 21.14.13 by @dependabot[bot] in [#33](https://github.com/2bndy5/fontsource-downloader/pull/33)
+- Bump certifi from 2026.5.20 to 2026.10.19 by @dependabot[bot] in [#34](https://github.com/2bndy5/fontsource-downloader/pull/34)
+- Bump rustls from 0.23.45 to 0.23.46 by @dependabot[bot] in [#38](https://github.com/2bndy5/fontsource-downloader/pull/38)
+- Bump the actions group across 1 directory with 4 updates by @dependabot[bot] in [#37](https://github.com/2bndy5/fontsource-downloader/pull/37)
+- Bump the uv group across 1 directory with 3 updates by @dependabot[bot] in [#40](https://github.com/2bndy5/fontsource-downloader/pull/40)
+- Bump the cargo group with 2 updates by @dependabot[bot] in [#35](https://github.com/2bndy5/fontsource-downloader/pull/35)
+- Bump a few transitive py dependencies by @2bndy5 in [#41](https://github.com/2bndy5/fontsource-downloader/pull/41)
+- Bump pyo3 to v0.30 by @2bndy5 in [#43](https://github.com/2bndy5/fontsource-downloader/pull/43)
+
+### <!-- 9 --> 🗨️ Changed
+
+- Pin node.js to LTS in CI; use zig more in py builds by @2bndy5 in [#39](https://github.com/2bndy5/fontsource-downloader/pull/39)
+
+[0.4.0]: https://github.com/2bndy5/fontsource-downloader/compare/v0.3.3...v0.4.0
+
+Full commit diff: [`v0.3.3...v0.4.0`][0.4.0]
+
 ## [0.3.3] - 2026-10-02
 
 ### <!-- 6 --> 📦 Dependency updates
@@ -24,6 +49,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bump pyo3 and tokio by @2bndy5 in [#31](https://github.com/2bndy5/fontsource-downloader/pull/31)
 - Bump urllib3 from 2.7.0 to 2.8.0 by @dependabot[bot] in [#30](https://github.com/2bndy5/fontsource-downloader/pull/30)
 - Bump virtualenv from 21.3.3 to 21.7.13 by @dependabot[bot] in [#32](https://github.com/2bndy5/fontsource-downloader/pull/32)
+- Bump version to v0.3.3 by @2bndy5 in [`f54c316`](https://github.com/2bndy5/fontsource-downloader/commit/f54c316abd2a346bb02c9bea4dfb03a81746485a)
 
 [0.3.3]: https://github.com/2bndy5/fontsource-downloader/compare/v0.3.2...v0.3.3
 
