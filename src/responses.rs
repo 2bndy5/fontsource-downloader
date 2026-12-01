@@ -313,6 +313,17 @@ impl FontSourceFamily {
                     .join(" ")
             }
         };
+        let stretch_css = var_meta
+            .axes
+            .get("wdth")
+            .map(|axis| {
+                if (axis.min - axis.max).abs() < f64::EPSILON {
+                    format!("\n  font-stretch: {}%;", axis.min)
+                } else {
+                    format!("\n  font-stretch: {}% {}%;", axis.min, axis.max)
+                }
+            })
+            .unwrap_or_default();
 
         let client_dest = client_dest.map(|(c, p, d)| (c, p.join(&self.id), d));
 
@@ -380,7 +391,7 @@ impl FontSourceFamily {
 @font-face {{
   font-family: '{family_name}';
   font-style: {style_css};
-  font-weight: {weight_css};
+  font-weight: {weight_css};{stretch_css}
   src:
     {src_entry};"#
                 );
@@ -563,6 +574,23 @@ impl FontSourceVariable {
         self.axes.contains_key(tag)
     }
 
+    /// Get the axis metadata for a given tag.
+    pub fn get_axis(&self, tag: &str) -> Option<VariableAxis> {
+        self.axes.get(tag).cloned()
+    }
+
+    /// Get the weight range `(min, max)` if the "wght" axis is supported.
+    pub fn weight_range(&self) -> Option<(f64, f64)> {
+        self.axes.get("wght").map(|axis| (axis.min, axis.max))
+    }
+
+    /// Get the slant range `(min, max)` if the "slnt" axis is supported.
+    pub fn slant_range(&self) -> Option<(f64, f64)> {
+        self.axes.get("slnt").map(|axis| (axis.min, axis.max))
+    }
+}
+
+impl FontSourceVariable {
     pub(crate) fn validate_query_axes(&self, family: &str, query: &FontQuery) -> Result<()> {
         let mut axes: Vec<&str> = query.axes().map(String::as_str).collect();
         if axes.is_empty() {
@@ -597,21 +625,6 @@ impl FontSourceVariable {
             .map(|axis| axis.to_lowercase())
             .collect::<HashSet<_>>();
         query.variable_resource_axis(&available_axes, axis_registry)
-    }
-
-    /// Get the axis metadata for a given tag.
-    pub fn get_axis(&self, tag: &str) -> Option<VariableAxis> {
-        self.axes.get(tag).cloned()
-    }
-
-    /// Get the weight range `(min, max)` if the "wght" axis is supported.
-    pub fn weight_range(&self) -> Option<(f64, f64)> {
-        self.axes.get("wght").map(|axis| (axis.min, axis.max))
-    }
-
-    /// Get the slant range `(min, max)` if the "slnt" axis is supported.
-    pub fn slant_range(&self) -> Option<(f64, f64)> {
-        self.axes.get("slnt").map(|axis| (axis.min, axis.max))
     }
 }
 
@@ -889,6 +902,15 @@ mod tests {
                 step: 1.0,
             },
         );
+        axes.insert(
+            "wdth".to_string(),
+            VariableAxis {
+                default: 100.0,
+                min: 75.0,
+                max: 125.0,
+                step: 1.0,
+            },
+        );
         let var_meta = FontSourceVariable {
             family: "Inter".to_string(),
             axes,
@@ -903,6 +925,7 @@ mod tests {
 
         assert!(css_basic.contains("font-family: 'Inter';"));
         assert!(css_basic.contains("font-weight: 100 900;"));
+        assert!(css_basic.contains("font-stretch: 75% 125%;"));
         assert!(css_basic.contains("font-style: normal;"));
         assert!(css_basic.contains(
             r#"url("https://cdn.jsdelivr.net/fontsource/fonts/inter:vf@latest/latin-wght-normal.woff2") format("woff2-variations")"#
@@ -1009,6 +1032,7 @@ mod tests {
 
         assert!(css.contains("font-style: normal;"));
         assert!(css.contains("font-weight: 400;"));
+        assert!(!css.contains("font-stretch:"));
         assert!(css.contains(
             r#"url("https://cdn.jsdelivr.net/fontsource/fonts/roboto:vf@latest/latin-full-normal.woff2") format("woff2-variations")"#
         ));
@@ -1047,6 +1071,15 @@ mod tests {
                 step: 1.0,
             },
         );
+        axes.insert(
+            "wdth".to_string(),
+            VariableAxis {
+                default: 87.5,
+                min: 87.5,
+                max: 87.5,
+                step: 1.0,
+            },
+        );
         let var_meta = FontSourceVariable {
             family: family.family.clone(),
             axes,
@@ -1061,6 +1094,7 @@ mod tests {
             .unwrap();
 
         assert!(css.contains("font-weight: 600;"));
+        assert!(css.contains("font-stretch: 87.5%;"));
         assert!(css.contains("font-style: oblique 10.5deg;"));
     }
 
