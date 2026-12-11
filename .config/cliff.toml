@@ -129,5 +129,5 @@ sort_commits = "oldest"
 tag_pattern = "v[0-9]+.[0-9]+.[0-9]+"
 
 [remote.github]
-owner = "2bndy5"
+owner = "lsdocs"
 repo = "fontsource-downloader"
