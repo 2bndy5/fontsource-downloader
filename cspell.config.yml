@@ -57,6 +57,7 @@ words:
   - thiserror
   - venv
   - wdth
+  - webpki
   - wght
   - zizmor
 ignorePaths:
