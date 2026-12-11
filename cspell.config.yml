@@ -13,6 +13,7 @@ words:
   - clippy
   - cooldown
   - currentmodule
+  - doctest
   - Doherty
   - endfor
   - endmacro
@@ -24,6 +25,7 @@ words:
   - gnueabihf
   - hustcer
   - libc
+  - lsdocs
   - manylinux
   - maturin
   - msvc
@@ -51,6 +53,7 @@ words:
   - serde
   - slnt
   - staticmethod
+  - testpaths
   - thiserror
   - venv
   - wdth
