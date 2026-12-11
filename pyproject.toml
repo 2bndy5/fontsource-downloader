@@ -1,27 +1,33 @@
-[build-system]
-requires = ["maturin>=1.14.1,<2.0"]
-build-backend = "maturin"
-
+# Python tooling for this repository; never built or published. A uv
+# workspace: `uv sync` at the root installs the binding (bindings/python,
+# built with maturin) into one venv, from one lockfile (uv.lock).
 [project]
-name = "fontsource-downloader"
-requires-python = ">=3.10"
-classifiers = [
-    "Programming Language :: Rust",
-    "Programming Language :: Python :: Implementation :: CPython",
-    "Programming Language :: Python :: Implementation :: PyPy",
-]
-license-files = ["LICENSE"]
-readme = "README.md"
-dynamic = ["version", "description", "license"]
+name = "fontsource-downloader-workspace"
+version = "0.0.0"
+description = "Python dev environment for fontsource-downloader (not published)."
+requires-python = ">=3.11"
+classifiers = ["Private :: Do Not Upload"]
+dependencies = ["fontsource-downloader"]
 
-[tool.maturin]
-features = ["pyo3"]
-exclude = ["cspell.config.yml", "nurfile", "tests/*.rs"]
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["bindings/python"]
+
+[tool.uv.sources]
+fontsource-downloader = { workspace = true }
+
+[tool.pytest.ini_options]
+testpaths = ["bindings/python/tests"]
+
+[tool.mypy]
+files = ["bindings/python/fontsource_downloader.pyi"]
 
 [dependency-groups]
 dev = [
     "mypy>=2.3.0",
-    "pre-commit>=4.6.1; python_version >='3.11'",
+    "pre-commit>=4.6.1",
     "ruff>=0.16.0",
 ]
 docs = [

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["maturin>=1.14.1,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "fontsource-downloader"
+# The version is the binding crate's (Cargo.toml), which release-plz bumps.
+dynamic = ["version"]
+description = "A library to download (and cache) fonts with Fontsource REST API"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+classifiers = [
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Python :: Implementation :: PyPy",
+]
+
+[project.urls]
+source = "https://github.com/lsdocs/fontsource-downloader"
+
+[tool.maturin]
+# The extension module (the crate's lib is fontsource_downloader_python).
+# fontsource_downloader.pyi, beside this file, goes into the wheel as its
+# type stubs (maturin's convention for a Rust-only module).
+module-name = "fontsource_downloader"

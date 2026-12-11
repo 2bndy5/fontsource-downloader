@@ -71,3 +71,21 @@ def test_variable_font_query():
     assert var.has_axis("slnt") is False
     assert var.weight_range() == (100.0, 900.0)
     assert var.slant_range() is None
+
+
+def test_module_exports():
+    import fontsource_downloader as m
+
+    for name in [
+        "FontFileType",
+        "FontQuery",
+        "Weight",
+        "FontSourceClient",
+        "FontListCacheInfo",
+        "FamilyCacheInfo",
+        "FontSourceFamily",
+        "VariableAxis",
+        "FontSourceVariable",
+        "VariableCacheInfo",
+    ]:
+        assert hasattr(m, name), name
