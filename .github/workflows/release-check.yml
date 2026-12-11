@@ -40,6 +40,16 @@ jobs:
       contents: read
     with:
       working-directory: bindings/python
+      # The platforms of the earlier releases' wheels (more than
+      # build-wheels.yml's default).
+      targets: >-
+        ["x86_64-pc-windows-msvc", "i686-pc-windows-msvc",
+        "aarch64-pc-windows-msvc", "x86_64-apple-darwin", "aarch64-apple-darwin",
+        "x86_64-unknown-linux-gnu", "i686-unknown-linux-gnu",
+        "aarch64-unknown-linux-gnu", "s390x-unknown-linux-gnu",
+        "powerpc64le-unknown-linux-gnu", "x86_64-unknown-linux-musl",
+        "i686-unknown-linux-musl", "aarch64-unknown-linux-musl",
+        "armv7-unknown-linux-musleabihf"]
 
   # A binding version that release-plz would tag (no tag yet) must not be on
   # PyPI already: tag.yml would add new wheels to that existing release (as
