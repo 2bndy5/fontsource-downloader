@@ -22,7 +22,7 @@ fontsource-downloader = { workspace = true }
 testpaths = ["bindings/python/tests"]
 
 [tool.mypy]
-files = ["bindings/python/fontsource_downloader.pyi"]
+files = ["bindings/python/python/fontsource_downloader"]
 
 [dependency-groups]
 dev = [

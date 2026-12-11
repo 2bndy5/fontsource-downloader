@@ -17,8 +17,8 @@ version = "0.4.0"
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
-# The Python binding and dev files are not part of the crate.
-exclude = ["bindings/", "docs/", "cspell.config.yml", "nurfile", "*.py*", "uv.lock"]
+# Only the library's own files are packaged (not the binding or repo tooling).
+include = ["/src/", "/tests/*.rs", "/tests/assets/", "/LICENSE", "/README.md", "/CHANGELOG.md"]
 
 [dependencies]
 directories = "6.0"

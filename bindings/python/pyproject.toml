@@ -10,7 +10,8 @@ description = "A library to download (and cache) fonts with Fontsource REST API"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
-license-files = ["LICENSE"]
+# LICENSE.txt, not LICENSE: the sdist root also gets the library crate's LICENSE.
+license-files = ["LICENSE.txt"]
 classifiers = [
     "Programming Language :: Rust",
     "Programming Language :: Python :: Implementation :: CPython",
@@ -21,7 +22,8 @@ classifiers = [
 source = "https://github.com/lsdocs/fontsource-downloader"
 
 [tool.maturin]
-# The extension module (the crate's lib is fontsource_downloader_python).
-# fontsource_downloader.pyi, beside this file, goes into the wheel as its
-# type stubs (maturin's convention for a Rust-only module).
-module-name = "fontsource_downloader"
+# The Rust extension is `fontsource_downloader._native`; the package in
+# python/fontsource_downloader re-exports it, with its type stubs
+# (__init__.pyi, py.typed). Kept there, they are in the sdist's wheels too.
+python-source = "python"
+module-name = "fontsource_downloader._native"

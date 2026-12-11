@@ -26,7 +26,7 @@ allow = [
 confidence-threshold = 0.9
 
 [licenses.private]
-# Workspace crates are `publish = false`; their own license is set in Cargo.toml.
+# Only unpublished crates (the binding) are skipped; the library's license is checked.
 ignore = true
 
 [bans]

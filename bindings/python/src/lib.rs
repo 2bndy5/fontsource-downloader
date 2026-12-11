@@ -1,5 +1,6 @@
-//! The `fontsource_downloader` Python module: the `fontsource_downloader`
-//! crate's Python classes (its `pyo3` feature).
+//! The `fontsource_downloader._native` Python module: the
+//! `fontsource_downloader` crate's Python classes (its `pyo3` feature),
+//! re-exported by the `fontsource_downloader` package.
 
 use fontsource_downloader::{
     FamilyCacheInfo, FontFileType, FontListCacheInfo, FontQuery, FontSourceClient,
@@ -8,7 +9,7 @@ use fontsource_downloader::{
 use pyo3::prelude::*;
 
 /// A library to interface with Fontsource REST API.
-#[pymodule(name = "fontsource_downloader")]
+#[pymodule(name = "_native")]
 fn fontsource_downloader_module(m: &Bound<'_, PyModule>) -> PyResult<()> {
     pyo3_log::init();
     m.add_class::<FontFileType>()?;
