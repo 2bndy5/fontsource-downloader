@@ -9,8 +9,9 @@ license.workspace = true
 repository.workspace = true
 
 [lib]
-# Not the library's name (it is a dependency); the Python module is
-# `fontsource_downloader` (#[pymodule(name)] and pyproject.toml).
+# Not the library's name (it is a dependency); the extension module is
+# `fontsource_downloader._native` (#[pymodule(name)] and pyproject.toml),
+# re-exported by python/fontsource_downloader.
 name = "fontsource_downloader_python"
 crate-type = ["cdylib"]
 # Needs a Python interpreter to run; tested with pytest instead.

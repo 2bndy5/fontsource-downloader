@@ -63,9 +63,9 @@ jobs:
             echo "$tag exists: the binding is not released by this PR."
             exit 0
           fi
-          status=$(curl -s -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/fontsource-downloader/$version/json")
-          if [ "$status" = 200 ]; then
-            echo "::error::fontsource-downloader $version is already on PyPI, but $tag does not exist."
-            exit 1
-          fi
-          echo "fontsource-downloader $version is not on PyPI yet (HTTP $status)."
+          status=$(curl -s --retry 3 -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/fontsource-downloader/$version/json")
+          case "$status" in
+            404) echo "fontsource-downloader $version is not on PyPI yet." ;;
+            200) echo "::error::fontsource-downloader $version is already on PyPI, but $tag does not exist."; exit 1 ;;
+            *) echo "::error::Could not check PyPI (HTTP $status)."; exit 1 ;;
+          esac
