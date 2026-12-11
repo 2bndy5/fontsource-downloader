@@ -7,15 +7,14 @@ git_release_enable = false
 # Publish and tag only when the release PR is merged.
 release_always = false
 changelog_update = true
-# The changelogs keep their git-cliff format (CHANGELOG.md's sections).
-changelog_config = ".config/cliff.toml"
 # The release PR opens as a draft (release-plz updates it on every push
 # to main). Marking it ready for review runs the release builds as a
 # dry run (release-check.yml); then merge it to release.
 pr_draft = true
 
 # The Python binding has its own version (the PyPI package's), not the
-# library's.
+# library's. A library change bumps it too (its path dependency changed),
+# so it needs no version_group.
 [[package]]
 name = "fontsource-downloader-python"
 # Released (tagged, changelog) but not on crates.io; tracked by its tags.

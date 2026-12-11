@@ -16,7 +16,6 @@ This project uses the following tools for development:
 
 - [committed] for verifying commit messages conform to [conventional commit]
   standards.
-- [git-cliff] for generating a [Changelog](CHANGELOG.md) and release notes.
 - [pre-commit] for sanitizing project files.
 
 [cargo-llvm-cov]: https://crates.io/crates/cargo-llvm-cov
@@ -24,8 +23,8 @@ This project uses the following tools for development:
 [nur]: https://crates.io/crates/nur
 [committed]: https://crates.io/crates/committed
 [conventional commit]: https://www.conventionalcommits.org
-[git-cliff]: https://crates.io/crates/git-cliff
 [pre-commit]: https://pre-commit.com
+[release-plz]: https://release-plz.dev
 [prek]: https://github.com/j178/prek
 
 ## Submitting patches
@@ -37,7 +36,7 @@ the reason of the small patch in some manor.
 
 Pull Request titles should conform to [conventional commits] standard. Upon
 merging the Pull Request, all commits on the feature branch are squashed into a
-single commit pushed to the default (main) branch. This is done so [git-cliff]
+single commit pushed to the default (main) branch. This is done so [release-plz]
 can adequately generate a list of changes when processing a release.
 
 ## Code style
