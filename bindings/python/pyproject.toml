@@ -1,0 +1,29 @@
+[build-system]
+requires = ["maturin>=1.14.1,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "fontsource-downloader"
+# The version is the binding crate's (Cargo.toml), which release-plz bumps.
+dynamic = ["version"]
+description = "A library to download (and cache) fonts with Fontsource REST API"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+# LICENSE.txt, not LICENSE: the sdist root also gets the library crate's LICENSE.
+license-files = ["LICENSE.txt"]
+classifiers = [
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Python :: Implementation :: PyPy",
+]
+
+[project.urls]
+source = "https://github.com/lsdocs/fontsource-downloader"
+
+[tool.maturin]
+# The Rust extension is `fontsource_downloader._native`; the package in
+# python/fontsource_downloader re-exports it, with its type stubs
+# (__init__.pyi, py.typed). Kept there, they are in the sdist's wheels too.
+python-source = "python"
+module-name = "fontsource_downloader._native"

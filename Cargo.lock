@@ -353,6 +353,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1"
 
 [[package]]
+name = "fontsource-downloader-python"
+version = "0.4.0"
+dependencies = [
+ "fontsource_downloader",
+ "pyo3",
+ "pyo3-log",
+]
+
+[[package]]
 name = "fontsource_downloader"
 version = "0.4.0"
 dependencies = [
@@ -362,7 +371,6 @@ dependencies = [
  "mockito",
  "pyo3",
  "pyo3-async-runtimes",
- "pyo3-log",
  "reqwest",
  "serde",
  "serde_json",
@@ -1576,9 +1584,9 @@ dependencies = [
 
 [[package]]
 name = "serde_json"
-version = "1.0.154"
+version = "1.0.157"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
 dependencies = [
  "itoa",
  "memchr",

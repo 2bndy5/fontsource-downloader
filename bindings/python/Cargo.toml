@@ -1,0 +1,24 @@
+[package]
+name = "fontsource-downloader-python"
+description = "Python bindings (pyo3) for fontsource_downloader."
+# Its own version (the PyPI package's), released with release-plz.
+version = "0.4.0"
+publish = false
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+# Not the library's name (it is a dependency); the extension module is
+# `fontsource_downloader._native` (#[pymodule(name)] and pyproject.toml),
+# re-exported by python/fontsource_downloader.
+name = "fontsource_downloader_python"
+crate-type = ["cdylib"]
+# Needs a Python interpreter to run; tested with pytest instead.
+test = false
+doctest = false
+
+[dependencies]
+fontsource_downloader = { path = "../..", version = "0.4.0", features = ["pyo3"] }
+pyo3.workspace = true
+pyo3-log = "0.13.5"

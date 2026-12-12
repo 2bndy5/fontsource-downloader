@@ -1,8 +1,6 @@
 # fontsource-downloader
 
-[![Python][python-ci-badge]][python-ci-link]
-[![Rust][rust-ci-badge]][rust-ci-link]
-[![codecov][coverage-badge]][coverage-link]
+[![CI][ci-badge]][ci-link]
 [![docs.rs][docs-badge]][docs-link]
 [![Crates.io][crates-io-badge]][crates-io-link]
 [![PyPI][pypi-badge]][pypi-link]
@@ -64,15 +62,11 @@ let font_files: Vec<PathBuf> = client
 ```
 
 [fontsource]: https://fontsource.org/docs/api/introduction
-[python-ci-badge]: https://github.com/2bndy5/fontsource-downloader/actions/workflows/python.yml/badge.svg
-[python-ci-link]: https://github.com/2bndy5/fontsource-downloader/actions/workflows/python.yml
-[rust-ci-badge]: https://github.com/2bndy5/fontsource-downloader/actions/workflows/rust.yml/badge.svg
-[rust-ci-link]: https://github.com/2bndy5/fontsource-downloader/actions/workflows/rust.yml
+[ci-badge]: https://github.com/lsdocs/fontsource-downloader/actions/workflows/ci.yml/badge.svg
+[ci-link]: https://github.com/lsdocs/fontsource-downloader/actions/workflows/ci.yml
 [docs-badge]: https://img.shields.io/docsrs/fontsource_downloader
 [docs-link]: https://docs.rs/fontsource_downloader
 [crates-io-badge]: https://img.shields.io/crates/v/fontsource_downloader
 [crates-io-link]: https://crates.io/crates/fontsource_downloader
 [pypi-badge]: https://img.shields.io/pypi/v/fontsource-downloader
 [pypi-link]:https://pypi.org/project/fontsource-downloader
-[coverage-badge]: https://codecov.io/gh/2bndy5/fontsource-downloader/graph/badge.svg?token=4OQA5DWNJC
-[coverage-link]: https://codecov.io/gh/2bndy5/fontsource-downloader
