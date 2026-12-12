@@ -204,7 +204,9 @@ export alias "nur pre" = nur pre-commit
 def "nur ci" [] {
     run-cmd cargo fmt --all -- --check
     run-cmd cargo clippy --workspace --all-targets --all-features -- -D warnings
-    run-cmd cargo test --workspace
+    # One test at a time: the client tests point FONTSOURCE_API (a process-wide
+    # env var) at their own mock server. nextest ran each in its own process.
+    run-cmd cargo test --workspace -- --test-threads=1
     nur test py --clean
     run-cmd uv run mypy
     run-cmd uvx --from "maturin>=1.14.1,<2.0" maturin sdist -m bindings/python/Cargo.toml -o target/sdist
